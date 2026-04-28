@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FairSight AI – Bias Detection, Explanation & Correction System</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>FairSight AI</h1>
+            <p>Bias Detection, Explanation & Correction System</p>
+        </header>
+
+        <div class="card" id="train-section">
+            <h2>Model Training</h2>
+            <p>Train the initial Logistic Regression model on the loan dataset.</p>
+            <button id="train-btn">Train Model</button>
+            <div id="train-results" class="hidden mt-4">
+                <p>Accuracy: <span class="metric-value" id="train-acc">0%</span></p>
+            </div>
+        </div>
+
+        <div class="grid hidden" id="main-dashboard">
+            <!-- Bias Dashboard -->
+            <div class="card">
+                <h2>Bias Dashboard</h2>
+                <div class="chart-container">
+                    <canvas id="biasChart"></canvas>
+                </div>
+                <div id="bias-details" style="margin-top: 1rem;">
+                    <p><strong>Bias Difference:</strong> <span id="bias-diff" class="metric-value">0%</span></p>
+                    <p id="bias-explanation" style="color: var(--text-secondary); margin-top: 0.5rem;"></p>
+                </div>
+            </div>
+
+            <!-- Prediction Form -->
+            <div class="card">
+                <h2>Test Prediction</h2>
+                <form id="predict-form">
+                    <div class="grid" style="gap: 1rem; margin-bottom: 0;">
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select id="input-gender">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Age</label>
+                            <input type="number" id="input-age" value="30" min="20" max="60">
+                        </div>
+                        <div class="form-group">
+                            <label>Income ($)</label>
+                            <input type="number" id="input-income" value="50000" min="30000" max="100000">
+                        </div>
+                        <div class="form-group">
+                            <label>Loan Amount ($)</label>
+                            <input type="number" id="input-loan" value="20000" min="10000" max="50000">
+                        </div>
+                        <div class="form-group">
+                            <label>Credit Score</label>
+                            <input type="number" id="input-credit" value="700" min="600" max="800">
+                        </div>
+                        <div class="form-group">
+                            <label>Employment</label>
+                            <select id="input-emp">
+                                <option value="Employed">Employed</option>
+                                <option value="Unemployed">Unemployed</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit">Predict Outcome</button>
+                    <button type="button" class="btn-secondary" id="counterfactual-btn">Run Counterfactual Analysis</button>
+                </form>
+
+                <div id="prediction-result" class="hidden" style="margin-top: 1rem;">
+                    <h3>Result: <span id="pred-outcome" class="metric-value"></span></h3>
+                    <p>Probability: <span id="pred-prob"></span></p>
+                    <div id="pred-warning" class="alert hidden"></div>
+                </div>
+
+                <div id="counterfactual-result" class="hidden" style="margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+                    <h3>Counterfactual Result</h3>
+                    <p>Original (<span id="cf-orig-gender"></span>): <strong id="cf-orig-pred"></strong></p>
+                    <p>Flipped (<span id="cf-flip-gender"></span>): <strong id="cf-flip-pred"></strong></p>
+                    <div id="cf-warning" class="alert hidden"></div>
+                </div>
+            </div>
+
+            <!-- Fix Bias Section -->
+            <div class="card" style="grid-column: 1 / -1;">
+                <div class="flex-between">
+                    <h2>Mitigate Bias</h2>
+                    <div>
+                        <button id="fix-remove-btn" class="btn-secondary" style="width: auto; margin-top: 0; margin-right: 1rem;">Method 1: Remove Gender Column</button>
+                        <button id="fix-rebalance-btn" class="btn-secondary" style="width: auto; margin-top: 0;">Method 2: Rebalance Dataset</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Section -->
+            <div class="card hidden" id="compare-section" style="grid-column: 1 / -1;">
+                <h2>Before vs After Mitigation</h2>
+                <div class="grid">
+                    <div>
+                        <h3>Before</h3>
+                        <p>Accuracy: <span id="comp-before-acc" class="metric-value"></span></p>
+                        <p>Bias Diff: <span id="comp-before-bias" class="metric-value" style="color: var(--danger)"></span></p>
+                    </div>
+                    <div>
+                        <h3>After</h3>
+                        <p>Accuracy: <span id="comp-after-acc" class="metric-value"></span></p>
+                        <p>Bias Diff: <span id="comp-after-bias" class="metric-value" style="color: var(--success)"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
